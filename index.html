@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ДОМ С НУЛЯ — Ремонт и отделка частных домов</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --paper: #ffffff;
+      --ink: #171b21;
+      --sub: #5b6575;
+      --border: #e3e7ed;
+      --accent: #1d4ed8;
+      --accent-dark: #1e40af;
+      --accent-bg: #eff6ff;
+      --warm: #ea580c;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      background: var(--warm);
+    }
+
+    .menu {
+      display: flex;
+      gap: 24px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: var(--sub);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .menu a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+
+    .btn-main {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-main:hover { background: var(--accent-dark); }
+
+    .btn-soft {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-soft:hover { border-color: #c5cdd8; }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 32px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--warm);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4.3vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .hero-lead {
+      color: var(--sub);
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .facts {
+      display: flex;
+      gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .fact strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .fact span {
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    .hero-photo-box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: 0 12px 32px rgba(23, 27, 33, 0.06);
+    }
+
+    .photo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .seg button {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sub);
+      cursor: pointer;
+    }
+
+    .seg button.active {
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .photo-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    .hero-photo-box img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 11px;
+      display: block;
+    }
+
+    /* Section */
+    section { padding: 44px 0; }
+
+    .sec-title {
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .sec-sub {
+      color: var(--sub);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    /* Interactive Stage Showcase */
+    .stage-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stage-pill {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .stage-pill:hover { border-color: #bcc5d3; }
+
+    .stage-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+    }
+
+    .stage-pill small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 3px;
+    }
+
+    .stage-pill strong {
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .stage-detail {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      align-items: center;
+      box-shadow: 0 10px 26px rgba(23, 27, 33, 0.05);
+    }
+
+    .stage-detail img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .stage-info h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .stage-info p {
+      color: var(--sub);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .checklist-mini {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .checklist-mini li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Builder + Form */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 26px rgba(23, 27, 33, 0.05);
+    }
+
+    .box h3 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .box .hint {
+      font-size: 13px;
+      color: var(--sub);
+      margin-bottom: 18px;
+    }
+
+    .area-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .area-val {
+      color: var(--accent);
+      font-size: 16px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    .work-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .work-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .work-row.on {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+    }
+
+    .work-row input {
+      accent-color: var(--accent);
+      margin-right: 10px;
+      width: 16px;
+      height: 16px;
+    }
+
+    .work-price {
+      font-weight: 700;
+      color: var(--sub);
+      font-size: 13px;
+    }
+
+    .sum-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sum-bar span {
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    .sum-bar strong {
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .sent-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      color: #166534;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 0 36px;
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .stage-detail,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stage-switcher {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .menu { display: none; }
+      .stage-switcher { grid-template-columns: 1fr; }
+      .hero-photo-box img,
+      .stage-detail img { height: 240px; }
+      .facts { flex-wrap: wrap; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        <span>ДОМ С НУЛЯ</span>
+      </a>
+      <nav class="menu">
+        <a href="#stages">Как делаем</a>
+        <a href="#order">Расчёт и заявка</a>
+      </nav>
+      <a href="#order" class="btn btn-main">Обсудить дом</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker">Частные дома • Реконструкция и отделка</div>
+          <h1>Доводим дом от черновых стен до готового жилья</h1>
+          <p class="hero-lead">
+            Работаем по частным домам и коттеджам: берём коробку, кладём стены и кровлю,
+            выводим плоскости под отделку и сдаём аккуратный готовый дом.
+          </p>
+          <div class="hero-btns">
+            <a href="#order" class="btn btn-main">Прикинуть стоимость</a>
+            <a href="#stages" class="btn btn-soft">Посмотреть этапы</a>
+          </div>
+          <div class="facts">
+            <div class="fact">
+              <strong>4 этапа</strong>
+              <span>от коробки до сдачи</span>
+            </div>
+            <div class="fact">
+              <strong>По факту</strong>
+              <span>оплата за готовый этап</span>
+            </div>
+            <div class="fact">
+              <strong>Фотоотчёт</strong>
+              <span>на каждом шаге</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-photo-box">
+          <div class="photo-top">
+            <div class="seg">
+              <button type="button" class="active" id="showBefore">До ремонта</button>
+              <button type="button" id="showAfter">После ремонта</button>
+            </div>
+            <span class="photo-tag" id="heroTag">Черновая коробка</span>
+          </div>
+          <img id="heroImg" src="1.png" alt="Черновая коробка дома до ремонта" />
+        </div>
+      </div>
+    </section>
+
+    <section id="stages">
+      <div class="wrap">
+        <h2 class="sec-title">Что происходит на каждом этапе</h2>
+        <p class="sec-sub">Нажми на этап, чтобы посмотреть кадр с площадки и перечень работ</p>
+
+        <div class="stage-switcher" id="stageButtons">
+          <button type="button" class="stage-pill active" data-idx="0">
+            <small>01 • СТАРТ</small>
+            <strong>Коробка и замеры</strong>
+          </button>
+          <button type="button" class="stage-pill" data-idx="1">
+            <small>02 • КОНСТРУКЦИИ</small>
+            <strong>Кладка и кровля</strong>
+          </button>
+          <button type="button" class="stage-pill" data-idx="2">
+            <small>03 • ПОДГОТОВКА</small>
+            <strong>Стены и шпаклёвка</strong>
+          </button>
+          <button type="button" class="stage-pill" data-idx="3">
+            <small>04 • ФИНАЛ</small>
+            <strong>Фасад и дом под ключ</strong>
+          </button>
+        </div>
+
+        <div class="stage-detail" id="stageDetail"></div>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="wrap bottom-grid">
+        <div class="box">
+          <h3>Прикинуть бюджет под площадь</h3>
+          <p class="hint">Отметь нужные работы и задай метраж дома</p>
+
+          <div class="area-line">
+            <span>Площадь дома</span>
+            <span class="area-val" id="areaOut">150 м²</span>
+          </div>
+          <input type="range" id="areaSlider" min="50" max="350" step="10" value="150" />
+
+          <div class="work-list" id="workList">
+            <label class="work-row on">
+              <span><input type="checkbox" data-rate="2500" checked /> Выравнивание и шпаклёвка стен</span>
+              <span class="work-price">2 500 ₽/м²</span>
+            </label>
+            <label class="work-row on">
+              <span><input type="checkbox" data-rate="3200" checked /> Кладка перегородок и фасадные работы</span>
+              <span class="work-price">3 200 ₽/м²</span>
+            </label>
+            <label class="work-row">
+              <span><input type="checkbox" data-rate="2900" /> Разводка электрики, воды и отопления</span>
+              <span class="work-price">2 900 ₽/м²</span>
+            </label>
+            <label class="work-row">
+              <span><input type="checkbox" data-rate="3800" /> Финишная отделка под ключ</span>
+              <span class="work-price">3 800 ₽/м²</span>
+            </label>
+          </div>
+
+          <div class="sum-bar">
+            <span>Ориентировочно за работы</span>
+            <strong id="sumOut">855 000 ₽</strong>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Оставить заявку на осмотр</h3>
+          <p class="hint">Напиши имя, контакт и коротко опиши дом — свяжемся и договоримся о встрече</p>
+
+          <form id="leadForm">
+            <div class="field">
+              <label for="nameInp">Имя</label>
+              <input type="text" id="nameInp" placeholder="Алексей" required />
+            </div>
+            <div class="field">
+              <label for="phoneInp">Телефон или Telegram</label>
+              <input type="text" id="phoneInp" placeholder="+7 (999) 123-45-67" required />
+            </div>
+            <div class="field">
+              <label for="msgInp">Что нужно сделать по дому</label>
+              <textarea id="msgInp" rows="3" placeholder="Например: одноэтажный дом 140 м², коробка есть, нужны стены, фасад и отделка"></textarea>
+            </div>
+            <button type="submit" class="btn btn-main" style="width:100%;">Отправить заявку</button>
+            <div class="sent-box" id="sentBox">Заявка отправлена! Мы перезвоним и уточним детали.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">ДОМ С НУЛЯ • Ремонт и реконструкция частных домов</div>
+  </footer>
+
+  <script>
+    (function () {
+      const showBefore = document.getElementById('showBefore');
+      const showAfter = document.getElementById('showAfter');
+      const heroImg = document.getElementById('heroImg');
+      const heroTag = document.getElementById('heroTag');
+
+      showBefore.addEventListener('click', () => {
+        showBefore.classList.add('active');
+        showAfter.classList.remove('active');
+        heroImg.src = '1.png';
+        heroImg.alt = 'Черновая коробка дома до ремонта';
+        heroTag.textContent = 'Черновая коробка';
+      });
+
+      showAfter.addEventListener('click', () => {
+        showAfter.classList.add('active');
+        showBefore.classList.remove('active');
+        heroImg.src = '3.png';
+        heroImg.alt = 'Готовый частный дом после ремонта';
+        heroTag.textContent = 'Готовый дом';
+      });
+
+      const STAGES = [
+        {
+          img: '1.png',
+          alt: 'Черновые помещения дома',
+          title: 'Коробка, замеры и подготовка',
+          desc: 'Смотрим объект вживую, проверяем стены, перекрытия и проёмы, составляем понятный план работ без лишних накруток.',
+          points: [
+            'Оценка состояния стен, полов и проёмов',
+            'Вывоз строительного мусора и подготовка фронта',
+            'Согласование объёмов и графика работ'
+          ]
+        },
+        {
+          img: '2.jpg',
+          alt: 'Строители работают над кладкой и кровлей',
+          title: 'Кладка стен и кровельные работы',
+          desc: 'Возводим перегородки, работаем с блоками, стропильной частью и утеплением, соблюдая геометрию и технологию.',
+          points: [
+            'Ровная кладка перегородок и несущих узлов',
+            'Монтаж и утепление элементов кровли',
+            'Ежедневный контроль качества на объекте'
+          ]
+        },
+        {
+          img: '4.png',
+          alt: 'Шпаклёвка стен под отделку',
+          title: 'Шпаклёвка и вывод плоскостей',
+          desc: 'Готовим стены под покраску, обои или декоративную штукатурку — выводим ровную плоскость и аккуратные углы.',
+          points: [
+            'Подготовка стен и откосов под чистовой слой',
+            'Контроль геометрии под освещение',
+            'Аккуратная уборка после черновых операций'
+          ]
+        },
+        {
+          img: '3.png',
+          alt: 'Готовый современный дом',
+          title: 'Фасад и сдача готового дома',
+          desc: 'Завершаем внешний облик дома, настраиваем детали и сдаём объект, в котором приятно жить каждый день.',
+          points: [
+            'Оформление фасада и примыканий',
+            'Финишная отделка помещений',
+            'Сдача готового объекта заказчику'
+          ]
+        }
+      ];
+
+      const stageButtons = document.querySelectorAll('#stageButtons .stage-pill');
+      const stageDetail = document.getElementById('stageDetail');
+
+      function renderStage(i) {
+        const s = STAGES[i];
+        stageDetail.innerHTML = `
+          <img src="${s.img}" alt="${s.alt}" />
+          <div class="stage-info">
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
+            <ul class="checklist-mini">
+              ${s.points.map((p) => `<li>${p}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      stageButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stageButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderStage(Number(btn.dataset.idx));
+        });
+      });
+
+      renderStage(0);
+
+      const areaSlider = document.getElementById('areaSlider');
+      const areaOut = document.getElementById('areaOut');
+      const workRows = document.querySelectorAll('#workList .work-row');
+      const sumOut = document.getElementById('sumOut');
+
+      function updateSum() {
+        const area = Number(areaSlider.value);
+        areaOut.textContent = area + ' м²';
+        let perSqm = 0;
+
+        workRows.forEach((row) => {
+          const cb = row.querySelector('input[type="checkbox"]');
+          if (cb.checked) {
+            row.classList.add('on');
+            perSqm += Number(cb.dataset.rate || 0);
+          } else {
+            row.classList.remove('on');
+          }
+        });
+
+        const total = area * perSqm;
+        sumOut.textContent = total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+      }
+
+      areaSlider.addEventListener('input', updateSum);
+      workRows.forEach((row) => {
+        row.querySelector('input[type="checkbox"]').addEventListener('change', updateSum);
+      });
+      updateSum();
+
+      const leadForm = document.getElementById('leadForm');
+      const sentBox = document.getElementById('sentBox');
+      leadForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        sentBox.style.display = 'block';
+        leadForm.reset();
+        updateSum();
+      });
+    })();
+  </script>
+</body>
+</html>
